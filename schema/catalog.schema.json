@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/bbdyno/gesturehub-devices/main/schema/catalog.schema.json",
+  "title": "GestureHub 기기 프로필 카탈로그",
+  "description": "기기군·기기 종류마다 다른 조작(디지털 크라운, 사이드·동작·카메라 버튼의 HID usage, 리모컨, 힌지, 화면 수)을 적는다. 앱은 revision이 앱 기본값보다 클 때만 이 파일을 쓴다.",
+  "type": "object",
+  "required": ["schemaVersion", "revision", "families", "profiles"],
+  "properties": {
+    "schemaVersion": {
+      "description": "형식 버전. 앱이 읽을 수 있는 버전보다 크면 앱은 이 파일을 쓰지 않는다.",
+      "type": "integer",
+      "const": 1
+    },
+    "revision": {
+      "description": "내용을 바꿀 때마다 1씩 올린다. 앱은 큰 쪽을 쓴다.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "updated": {
+      "description": "고친 날(YYYY-MM-DD).",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "families": {
+      "description": "기기군 규칙. 처음 맞는 규칙이 기기군과 기본 능력을 정한다.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/familyRule" }
+    },
+    "profiles": {
+      "description": "기기 종류별 프로필. 맞는 것을 모두 차례로 겹쳐 쓴다(뒤에 있는 것이 이긴다).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/profile" }
+    }
+  },
+  "$defs": {
+    "family": {
+      "description": "phone, pad, watch, tv, vision. 앱이 모르는 값은 unknown(터치만 쓰는 기기)으로 읽는다.",
+      "type": "string",
+      "enum": ["phone", "pad", "watch", "tv", "vision", "unknown"]
+    },
+    "stringList": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "match": {
+      "description": "적힌 항목은 모두 맞아야 하고(그리고), 한 항목 안의 값은 하나만 맞으면 된다(또는). 빈 match는 허용하지 않는다.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "productFamily": { "$ref": "#/$defs/stringList", "description": "SimDeviceType productFamily와 같음(대소문자 무시). 예: iPhone, Apple Watch" },
+        "deviceType": { "$ref": "#/$defs/stringList", "description": "기기 종류 식별자. * 와 ? 를 쓸 수 있다." },
+        "model": { "$ref": "#/$defs/stringList", "description": "모델 식별자 앞부분. 예: iPhone19," },
+        "name": { "$ref": "#/$defs/stringList", "description": "기기 종류 이름에 든 글자. 예: Ultra" },
+        "runtime": { "$ref": "#/$defs/stringList", "description": "런타임 식별자. * 와 ? 를 쓸 수 있다." },
+        "minRuntime": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+){0,2}$" },
+        "maxRuntime": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+){0,2}$" }
+      }
+    },
+    "hidUsage": {
+      "type": "object",
+      "required": ["page", "usage"],
+      "additionalProperties": false,
+      "properties": {
+        "page": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "usage": { "type": "integer", "minimum": 0, "maximum": 65535 }
+      }
+    },
+    "capabilities": {
+      "description": "모든 값은 선택. 앞 단계(기기군 기본값, 앞선 프로필)의 값을 덮어쓴다.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "touch": { "type": "boolean" },
+        "multiTouch": { "type": "boolean" },
+        "hardwareKeyboard": { "type": "boolean" },
+        "hinge": { "type": "boolean", "description": "비우면 화면 수(2개 이상)로 정한다. false면 화면이 둘이어도 힌지를 쓰지 않는다." },
+        "remote": { "type": "boolean" },
+        "crown": {
+          "type": "object",
+          "required": ["kind"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "type": "string", "enum": ["crown", "dial", "none"] },
+            "press": { "$ref": "#/$defs/hidUsage" }
+          }
+        },
+        "buttons": {
+          "description": "이름 붙은 HID 버튼. 앱이 아는 이름: side, action, camera.",
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/hidUsage" }
+        },
+        "removeButtons": { "$ref": "#/$defs/stringList" },
+        "displays": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "count": { "type": "integer", "minimum": 1 },
+            "followLit": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "familyRule": {
+      "type": "object",
+      "required": ["family", "match", "capabilities"],
+      "additionalProperties": false,
+      "properties": {
+        "family": { "$ref": "#/$defs/family" },
+        "label": { "type": "string" },
+        "match": { "$ref": "#/$defs/match" },
+        "capabilities": { "$ref": "#/$defs/capabilities" }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "required": ["id", "match"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "label": { "type": "string" },
+        "note": { "type": "string" },
+        "family": { "$ref": "#/$defs/family", "description": "기기군을 바꿀 때만 적는다." },
+        "match": { "$ref": "#/$defs/match" },
+        "capabilities": { "$ref": "#/$defs/capabilities" }
+      }
+    }
+  }
+}

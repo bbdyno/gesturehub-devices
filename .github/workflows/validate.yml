@@ -1,0 +1,21 @@
+name: 카탈로그 검사
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: 형식 검사
+        run: python3 scripts/validate.py
+      - name: revision 확인
+        if: github.event_name == 'push'
+        run: |
+          if git rev-parse HEAD~1 >/dev/null 2>&1 && git show HEAD~1:catalog.json > /tmp/previous.json 2>/dev/null; then
+            python3 scripts/validate.py --previous /tmp/previous.json
+          fi

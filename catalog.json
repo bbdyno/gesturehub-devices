@@ -1,0 +1,164 @@
+{
+  "families" : [
+    {
+      "capabilities" : {
+        "buttons" : {
+          "action" : {
+            "page" : 11,
+            "usage" : 45
+          },
+          "camera" : {
+            "page" : 65280,
+            "usage" : 102
+          }
+        },
+        "crown" : {
+          "kind" : "none"
+        },
+        "hardwareKeyboard" : true,
+        "multiTouch" : true,
+        "remote" : false,
+        "touch" : true
+      },
+      "family" : "phone",
+      "label" : "iPhone",
+      "match" : {
+        "productFamily" : [
+          "iPhone"
+        ]
+      }
+    },
+    {
+      "capabilities" : {
+        "crown" : {
+          "kind" : "none"
+        },
+        "hardwareKeyboard" : true,
+        "multiTouch" : true,
+        "remote" : false,
+        "touch" : true
+      },
+      "family" : "pad",
+      "label" : "iPad",
+      "match" : {
+        "productFamily" : [
+          "iPad"
+        ]
+      }
+    },
+    {
+      "capabilities" : {
+        "buttons" : {
+          "action" : {
+            "page" : 65281,
+            "usage" : 512
+          },
+          "side" : {
+            "page" : 12,
+            "usage" : 149
+          }
+        },
+        "crown" : {
+          "kind" : "crown",
+          "press" : {
+            "page" : 12,
+            "usage" : 64
+          }
+        },
+        "hardwareKeyboard" : false,
+        "multiTouch" : false,
+        "remote" : false,
+        "touch" : true
+      },
+      "family" : "watch",
+      "label" : "Apple Watch",
+      "match" : {
+        "productFamily" : [
+          "Apple Watch"
+        ]
+      }
+    },
+    {
+      "capabilities" : {
+        "crown" : {
+          "kind" : "none"
+        },
+        "hardwareKeyboard" : true,
+        "multiTouch" : false,
+        "remote" : true,
+        "touch" : false
+      },
+      "family" : "tv",
+      "label" : "Apple TV",
+      "match" : {
+        "productFamily" : [
+          "Apple TV"
+        ]
+      }
+    },
+    {
+      "capabilities" : {
+        "crown" : {
+          "kind" : "dial"
+        },
+        "hardwareKeyboard" : true,
+        "multiTouch" : true,
+        "remote" : false,
+        "touch" : true
+      },
+      "family" : "vision",
+      "label" : "Apple Vision Pro",
+      "match" : {
+        "productFamily" : [
+          "Apple Vision"
+        ]
+      }
+    }
+  ],
+  "profiles" : [
+    {
+      "capabilities" : {
+        "displays" : {
+          "count" : 2,
+          "followLit" : true
+        },
+        "hinge" : true
+      },
+      "id" : "iphone-duo",
+      "label" : "iPhone Duo",
+      "match" : {
+        "deviceType" : [
+          "com.apple.CoreSimulator.SimDeviceType.iPhone-Duo*"
+        ],
+        "productFamily" : [
+          "iPhone"
+        ]
+      },
+      "note" : "바깥·안쪽 화면 두 개와 힌지가 있는 접는 iPhone. 힌지를 움직이면 켜진 화면을 따라 미러링한다."
+    },
+    {
+      "capabilities" : {
+        "buttons" : {
+          "action" : {
+            "page" : 65281,
+            "usage" : 512
+          }
+        }
+      },
+      "id" : "apple-watch-ultra",
+      "label" : "Apple Watch Ultra",
+      "match" : {
+        "name" : [
+          "Ultra"
+        ],
+        "productFamily" : [
+          "Apple Watch"
+        ]
+      },
+      "note" : "왼쪽 주황색 동작 버튼이 있는 모델."
+    }
+  ],
+  "revision" : 1,
+  "schemaVersion" : 1,
+  "updated" : "2026-12-03"
+}
